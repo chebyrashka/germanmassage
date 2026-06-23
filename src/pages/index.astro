@@ -1,0 +1,224 @@
+---
+import "../styles/global.css";
+
+const bookingUrl = import.meta.env.PUBLIC_BOOKING_URL || "#booking";
+const phoneNumber = import.meta.env.PUBLIC_PHONE_NUMBER || "(555) 014-8726";
+const emailAddress = import.meta.env.PUBLIC_EMAIL_ADDRESS || "hello@happyswanmassage.com";
+
+const services = [
+  {
+    title: "German Therapeutic Massage",
+    copy: "Focused bodywork for tight shoulders, back tension, and the everyday stress your body has been carrying."
+  },
+  {
+    title: "Restorative Relaxation",
+    copy: "A gentler session with warm oil, slow pacing, and calm pressure for nervous-system reset."
+  },
+  {
+    title: "Targeted Relief",
+    copy: "Shorter appointments for neck, upper back, hips, or legs when one area needs careful attention."
+  },
+  {
+    title: "Cuddle Sessions",
+    copy: "Fully clothed, consent-based comfort sessions for calm presence, gentle pressure, and nervous-system ease."
+  }
+];
+
+const details = [
+  "Quiet studio appointments",
+  "Warm oil and fresh linens",
+  "Thoughtful pressure adjustments",
+  "First-time client consultation",
+  "Clear boundaries for cuddle sessions"
+];
+
+const germanWords = [
+  "Kneten",
+  "Durchblutung",
+  "Ruhepause",
+  "Schulterklang",
+  "Rueckenschmelz",
+  "Wohlbefinden",
+  "Gemuetlichkeitsdruck",
+  "Feierabendkoerper"
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Happy Swan German Massage offers warm, restorative German massage in a calm boutique studio."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Happy Swan German Massage</title>
+  </head>
+  <body>
+    <header class="site-header" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Happy Swan German Massage home">
+        <img src="/brand/logo.svg" alt="" width="260" height="72" />
+      </a>
+      <nav>
+        <a href="#german-difference">Difference</a>
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#booking">Book</a>
+      </nav>
+      <a class="header-cta" href={bookingUrl}>Jetzt buchen</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="/images/hero-wellness.png"
+          alt="A calm massage studio with folded linens, massage oil, pale stone, and a swan accent."
+          loading="eager"
+        />
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Comfort special</p>
+          <h1 id="hero-title">A ham & cheese finish after every session.</h1>
+          <p class="hero-copy">
+            Book any massage or cuddle session and enjoy a complimentary ham
+            and cheese sandwich before you float back into the world.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href={bookingUrl}>Claim the comfort special</a>
+            <a class="button secondary" href="#services">View services</a>
+          </div>
+          <p class="offer-note">Limited-time offer, available after any booked session.</p>
+        </div>
+        <aside class="hero-special" aria-label="Ham and cheese sandwich special">
+          <p>SPECIAL!</p>
+          <img
+            src="/images/ham-cheese-sandwich.png"
+            alt="Ham and cheese sandwich served after a session."
+            loading="eager"
+          />
+          <span>Included after any session!</span>
+        </aside>
+      </section>
+
+      <section class="intro" aria-label="Brand promise">
+        <div>
+          <p class="section-kicker">European care, local warmth</p>
+          <h2>A lighter kind of bodywork studio.</h2>
+        </div>
+        <p>
+          Happy Swan German Massage blends calm atmosphere with attentive,
+          skilled touch. Each appointment starts with a brief check-in so the
+          session can meet your body where it is that day.
+        </p>
+      </section>
+
+      <section class="sandwich-promo" aria-labelledby="sandwich-title">
+        <div class="promo-copy">
+          <p class="section-kicker">The afterglow snack</p>
+          <h2 id="sandwich-title">Rested shoulders. Warm sandwich. Excellent decision.</h2>
+          <p>
+            Every booked session now ends with a complimentary ham and cheese
+            sandwich, served simply and warmly so you leave nourished as well as
+            relaxed.
+          </p>
+        </div>
+        <figure class="promo-image">
+          <img
+            src="/images/ham-cheese-sandwich.png"
+            alt="A ham and cheese sandwich on a ceramic plate with tea in a calm wellness studio."
+            loading="lazy"
+          />
+        </figure>
+      </section>
+
+      <section class="german-difference" id="german-difference" aria-labelledby="german-title">
+        <div class="german-copy">
+          <p class="section-kicker">What makes German massage different?</p>
+          <h2 id="german-title">A little more structure, a little more schnurrig.</h2>
+          <p>
+            We blend measured pressure, steady pacing, and precise attention to
+            everyday tension zones. Think practical bodywork with a soft landing:
+            calm, methodical, and just odd enough to be memorable.
+          </p>
+        </div>
+        <div class="word-cloud" aria-label="German-inspired massage words">
+          {germanWords.map((word, index) => (
+            <span class={`word-pill word-pill-${index + 1}`}>{word}</span>
+          ))}
+        </div>
+      </section>
+
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <p class="section-kicker">Services</p>
+          <h2 id="services-title">Choose the session your body is asking for.</h2>
+        </div>
+        <div class="service-grid">
+          {services.map((service) => (
+            <article class="service-card">
+              <h3>{service.title}</h3>
+              <p>{service.copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="experience" id="experience" aria-labelledby="experience-title">
+        <div class="experience-copy">
+          <p class="section-kicker">The experience</p>
+          <h2 id="experience-title">Quiet details that make the whole visit feel easier.</h2>
+          <p>
+            From fresh linen and soft natural light to pressure that adapts
+            throughout the session, the studio is built for a settled, cared-for
+            rhythm. Cuddle sessions are fully clothed, professional, and guided
+            by clear consent from start to finish.
+          </p>
+        </div>
+        <div class="detail-list" aria-label="Studio details">
+          {details.map((detail) => (
+            <div class="detail-item">
+              <span aria-hidden="true"></span>
+              <p>{detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="booking" id="booking" aria-labelledby="booking-title">
+        <div>
+          <p class="section-kicker">Comfort special</p>
+          <h2 id="booking-title">Book any session. Stay for the sandwich.</h2>
+          <p>
+            Massage, targeted relief, restorative relaxation, and cuddle
+            sessions all qualify. Mention the comfort special when scheduling.
+          </p>
+        </div>
+        <div class="booking-panel">
+          <p class="price-label">Included after any session!</p>
+          <p class="price">Ham & cheese</p>
+          <a class="button primary" href={bookingUrl}>Jetzt buchen</a>
+          <p class="contact">
+            Prefer to ask first?<br />
+            <a href={`tel:${phoneNumber.replaceAll(/[^+\d]/g, "")}`}>{phoneNumber}</a>
+            <span>or</span>
+            <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <img src="/brand/logo.svg" alt="Happy Swan German Massage" width="220" height="61" />
+      <p>Warm, restorative German massage for calm bodies and lighter days.</p>
+    </footer>
+  </body>
+</html>
